@@ -1,0 +1,322 @@
+<Window x:Class="MonitorSpaces.Settings.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        mc:Ignorable="d"
+        Title="MonitorSpaces"
+        Width="1120" Height="760" MinWidth="920" MinHeight="620"
+        Icon="pack://application:,,,/MonitorSpaces.Settings;component/Assets/BrandMark.png"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        Loaded="Window_Loaded" Closing="Window_Closing"
+        automation:AutomationProperties.Name="MonitorSpaces settings">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="236" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource NavigationBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Margin="22,22,16,18" Orientation="Horizontal">
+                    <Image Width="36" Height="36" Source="pack://application:,,,/MonitorSpaces.Settings;component/Assets/BrandMark.png" />
+                    <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Segoe UI Variable Display, Segoe UI" FontWeight="SemiBold" FontSize="18" Text="MonitorSpaces" />
+                        <TextBlock FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Text="Independent workspaces" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="4,4,4,0">
+                    <RadioButton x:Name="OverviewNav" Style="{StaticResource NavigationStyle}" GroupName="Navigation" IsChecked="True" Tag="Overview" Checked="Navigation_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="16" Text="&#xE80F;" Width="30" />
+                            <TextBlock Text="Overview" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="GeneralNav" Style="{StaticResource NavigationStyle}" GroupName="Navigation" Tag="General" Checked="Navigation_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="16" Text="&#xE713;" Width="30" />
+                            <TextBlock Text="General" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="WorkspacesNav" Style="{StaticResource NavigationStyle}" GroupName="Navigation" Tag="Workspaces" Checked="Navigation_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="16" Text="&#xE7F4;" Width="30" />
+                            <TextBlock Text="Workspaces" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="ShortcutsNav" Style="{StaticResource NavigationStyle}" GroupName="Navigation" Tag="Shortcuts" Checked="Navigation_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="16" Text="&#xE765;" Width="30" />
+                            <TextBlock Text="Shortcuts" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="LicenseNav" Style="{StaticResource NavigationStyle}" GroupName="Navigation" Tag="License" Checked="Navigation_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="16" Text="&#xE8D7;" Width="30" />
+                            <TextBlock Text="License" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="AboutNav" Style="{StaticResource NavigationStyle}" GroupName="Navigation" Tag="About" Checked="Navigation_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="16" Text="&#xE946;" Width="30" />
+                            <TextBlock Text="About" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+
+                <Border Grid.Row="2" Margin="16" Padding="12" CornerRadius="8" Background="{DynamicResource SelectedBackgroundBrush}">
+                    <StackPanel>
+                        <TextBlock FontWeight="SemiBold" Text="Running in the tray" />
+                        <TextBlock Margin="0,3,0,0" Style="{StaticResource BodyStyle}" FontSize="12" Text="Closing Settings keeps your workspaces active." />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Margin="40,28,40,12">
+                <Grid x:Name="OverviewPage">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel MaxWidth="840" HorizontalAlignment="Stretch">
+                            <Grid Margin="0,0,0,22">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource PageTitleStyle}" Text="Overview" />
+                                    <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyStyle}" Text="Choose a workspace on any display. Your other displays stay exactly as they are." />
+                                </StackPanel>
+                                <Button x:Name="OverviewRefreshButton" Grid.Column="1" Style="{StaticResource IconButtonStyle}" ToolTip="Refresh workspace status" Click="OverviewRefresh_Click" automation:AutomationProperties.Name="Refresh workspace status">
+                                    <TextBlock FontFamily="Segoe Fluent Icons" FontSize="16" Text="&#xE72C;" />
+                                </Button>
+                            </Grid>
+                            <Border x:Name="OverviewStatusCard" Style="{StaticResource StatusCardStyle}" Visibility="Collapsed">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="OverviewStatusIcon" FontFamily="Segoe Fluent Icons" FontSize="16" Text="&#xE946;" Margin="0,1,10,0" />
+                                    <TextBlock x:Name="OverviewStatusText" Style="{StaticResource BodyStyle}" />
+                                </StackPanel>
+                            </Border>
+                            <StackPanel x:Name="OverviewMonitorCardsPanel" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="GeneralPage" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel MaxWidth="820" HorizontalAlignment="Stretch">
+                            <TextBlock Style="{StaticResource PageTitleStyle}" Text="General" />
+                            <TextBlock Margin="0,6,0,24" Style="{StaticResource BodyStyle}" Text="Choose how MonitorSpaces starts and behaves in the background." />
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource SectionTitleStyle}" FontSize="15" Text="Start MonitorSpaces with Windows" />
+                                        <TextBlock Style="{StaticResource BodyStyle}" Text="Your independent workspaces are ready as soon as you sign in." />
+                                    </StackPanel>
+                                    <CheckBox x:Name="StartWithWindowsToggle" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" VerticalAlignment="Center" Checked="StartWithWindowsToggle_Changed" Unchecked="StartWithWindowsToggle_Changed" automation:AutomationProperties.Name="Start MonitorSpaces with Windows" />
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource SectionTitleStyle}" FontSize="15" Text="Workspaces per monitor" />
+                                        <TextBlock Style="{StaticResource BodyStyle}" Text="New and reconnected monitors receive this many workspaces." />
+                                    </StackPanel>
+                                    <ComboBox x:Name="WorkspaceCountCombo" Grid.Column="1" Width="170" SelectionChanged="SettingChanged" automation:AutomationProperties.Name="Workspaces per monitor" />
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource SectionTitleStyle}" FontSize="15" Text="Workspace-switch indicator" />
+                                        <TextBlock Style="{StaticResource BodyStyle}" Text="Show a brief confirmation on the monitor you switch." />
+                                    </StackPanel>
+                                    <CheckBox x:Name="IndicatorToggle" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" VerticalAlignment="Center" Checked="SettingChanged" Unchecked="SettingChanged" automation:AutomationProperties.Name="Show workspace switch indicator" />
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource SectionTitleStyle}" FontSize="15" Text="When MonitorSpaces starts" />
+                                        <TextBlock Style="{StaticResource BodyStyle}" Text="Open Settings, or stay quietly in the notification area." />
+                                    </StackPanel>
+                                    <ComboBox x:Name="LaunchBehaviorCombo" Grid.Column="1" Width="190" SelectionChanged="SettingChanged" automation:AutomationProperties.Name="Launch behavior">
+                                        <ComboBoxItem Content="Stay in the tray" Tag="Tray" />
+                                        <ComboBoxItem Content="Open Settings" Tag="Settings" />
+                                    </ComboBox>
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource SectionTitleStyle}" FontSize="15" Text="App theme" />
+                                        <TextBlock Style="{StaticResource BodyStyle}" Text="Follow Windows, or choose a theme for Settings." />
+                                    </StackPanel>
+                                    <ComboBox x:Name="ThemeCombo" Grid.Column="1" Width="170" SelectionChanged="ThemeCombo_SelectionChanged" automation:AutomationProperties.Name="App theme">
+                                        <ComboBoxItem Content="Use system setting" Tag="System" />
+                                        <ComboBoxItem Content="Light" Tag="Light" />
+                                        <ComboBoxItem Content="Dark" Tag="Dark" />
+                                    </ComboBox>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="WorkspacesPage" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel MaxWidth="820">
+                            <TextBlock Style="{StaticResource PageTitleStyle}" Text="Workspaces" />
+                            <TextBlock Margin="0,6,0,24" Style="{StaticResource BodyStyle}" Text="Name the workspaces on each connected display. Monitor identity is retained when Windows reports a stable hardware ID." />
+                            <StackPanel x:Name="MonitorCardsPanel" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="ShortcutsPage" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel MaxWidth="820">
+                            <Grid Margin="0,0,0,24">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource PageTitleStyle}" Text="Shortcuts" />
+                                    <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyStyle}" Text="Use Ctrl, Alt, Shift, or Win with a letter, number, arrow, or function key." />
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}" Content="Reset defaults" Click="ResetShortcuts_Click" VerticalAlignment="Bottom" />
+                            </Grid>
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel x:Name="ShortcutRowsPanel" />
+                            </Border>
+                            <TextBlock x:Name="ShortcutErrorText" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap" />
+                            <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyStyle}" Text="Shortcut changes take effect the next time the resident app starts." />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="LicensePage" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="820">
+                            <TextBlock Style="{StaticResource PageTitleStyle}" Text="License" />
+                            <TextBlock Margin="0,6,0,24" Style="{StaticResource BodyStyle}" Text="Manage your MonitorSpaces trial or Microsoft Store purchase." />
+                            <Border Style="{StaticResource CardStyle}" Padding="26">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <Border Width="48" Height="48" CornerRadius="24" Background="{DynamicResource SelectedBackgroundBrush}" HorizontalAlignment="Left" Margin="0,0,0,14">
+                                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="22" Text="&#xE8D7;" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock x:Name="TrialStatusText" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="22" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="TrialDetailText" Margin="0,5,24,0" Style="{StaticResource BodyStyle}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" x:Name="PurchaseButton" Style="{StaticResource PrimaryButtonStyle}" Content="View purchase options" Click="PurchaseButton_Click" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                            <TextBlock Style="{StaticResource BodyStyle}" Text="Store licensing is connected by the packaged Store build. Development builds keep all workspace features available for testing." />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="AboutPage" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="820">
+                            <TextBlock Style="{StaticResource PageTitleStyle}" Text="About" />
+                            <Border Style="{StaticResource CardStyle}" Margin="0,24,0,12" Padding="28">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Image Width="82" Height="82" Source="pack://application:,,,/MonitorSpaces.Settings;component/Assets/BrandMark.png" />
+                                    <TextBlock Margin="0,14,0,0" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="26" FontWeight="SemiBold" Text="MonitorSpaces" />
+                                    <TextBlock x:Name="VersionText" Margin="0,4,0,0" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                    <TextBlock Margin="0,14,0,0" FontWeight="SemiBold" Text="Modernizing Tech" />
+                                    <TextBlock Margin="0,18,0,0" TextAlignment="Center" Style="{StaticResource BodyStyle}" Text="Independent workspaces for every monitor, built for Windows 11." />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Links" />
+                                    <TextBlock Margin="0,8,0,0"><Hyperlink NavigateUri="https://modernizingtech.com/monitorspaces/" RequestNavigate="Hyperlink_RequestNavigate">Website</Hyperlink></TextBlock>
+                                    <TextBlock Margin="0,10,0,0"><Hyperlink NavigateUri="https://modernizingtech.com/monitorspaces/support/" RequestNavigate="Hyperlink_RequestNavigate">Privacy</Hyperlink></TextBlock>
+                                    <TextBlock Margin="0,10,0,0"><Hyperlink NavigateUri="https://modernizingtech.com/monitorspaces/support/" RequestNavigate="Hyperlink_RequestNavigate">Support</Hyperlink></TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="1" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,1,0,0" Padding="40,12">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE73E;" Foreground="{DynamicResource SuccessBrush}" Margin="0,0,8,0" />
+                        <TextBlock x:Name="SaveStatusText" Foreground="{DynamicResource SecondaryTextBrush}" Text="Settings are saved automatically" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" Text="MonitorSpaces keeps running when this window closes" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border x:Name="OnboardingOverlay" Grid.ColumnSpan="2" Background="{DynamicResource WindowBackgroundBrush}" Visibility="Collapsed" Panel.ZIndex="20">
+            <Grid Margin="48">
+                <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid MaxWidth="900" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="0.9*"/></Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,54,0">
+                        <Image Width="64" Height="64" HorizontalAlignment="Left" Source="pack://application:,,,/MonitorSpaces.Settings;component/Assets/BrandMark.png" />
+                        <TextBlock Margin="0,22,0,0" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="38" FontWeight="SemiBold" TextWrapping="Wrap" Text="Each monitor gets its own independent workspaces." />
+                        <TextBlock Margin="0,16,0,0" FontSize="17" Style="{StaticResource BodyStyle}" Text="Switch the workspace under your pointer. Everything on your other monitors stays exactly where it is." />
+                        <StackPanel Orientation="Horizontal" Margin="0,28,0,0">
+                            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="7" Padding="10,6"><TextBlock FontWeight="SemiBold" Text="Ctrl" /></Border>
+                            <TextBlock Margin="7,0" VerticalAlignment="Center" Text="+" />
+                            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="7" Padding="10,6"><TextBlock FontWeight="SemiBold" Text="Alt" /></Border>
+                            <TextBlock Margin="7,0" VerticalAlignment="Center" Text="+" />
+                            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="7" Padding="12,6"><TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE72A;  &#xE72B;" /></Border>
+                        </StackPanel>
+                        <Button Margin="0,30,0,0" Width="190" HorizontalAlignment="Left" Style="{StaticResource PrimaryButtonStyle}" Content="Start using MonitorSpaces" Click="FinishOnboarding_Click" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Style="{StaticResource CardStyle}" Padding="28" CornerRadius="20">
+                        <Grid Height="330">
+                            <Border Width="290" Height="188" HorizontalAlignment="Center" VerticalAlignment="Top" CornerRadius="12" Background="#25263A" BorderBrush="#5B5CE2" BorderThickness="3">
+                                <Grid Margin="12">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                    <Border Margin="3" CornerRadius="6" Background="#5B5CE2"><TextBlock Foreground="White" FontSize="22" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <Border Grid.Column="1" Margin="3" CornerRadius="6" Background="#37384F"><TextBlock Foreground="#AEB0C5" FontSize="22" Text="2" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <Border Grid.Row="1" Margin="3" CornerRadius="6" Background="#37384F"><TextBlock Foreground="#AEB0C5" FontSize="22" Text="3" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <Border Grid.Row="1" Grid.Column="1" Margin="3" CornerRadius="6" Background="#37384F"><TextBlock Foreground="#AEB0C5" FontSize="22" Text="4" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                </Grid>
+                            </Border>
+                            <Border Width="240" Height="156" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="12" Background="#25263A" BorderBrush="#25B7D3" BorderThickness="3">
+                                <Grid Margin="12">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                    <Border Margin="3" CornerRadius="6" Background="#37384F"><TextBlock Foreground="#AEB0C5" FontSize="20" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <Border Grid.Column="1" Margin="3" CornerRadius="6" Background="#25B7D3"><TextBlock Foreground="White" FontSize="20" Text="2" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+                <TextBlock Grid.Row="1" HorizontalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="You can change shortcuts and workspace names any time from the tray icon." />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

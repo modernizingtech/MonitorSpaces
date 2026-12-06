@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="MonitorSpaces">
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#5B4CD2"/>
+  <rect x="39" y="55" width="127" height="96" rx="17" fill="#FFFFFF"/>
+  <rect x="50" y="66" width="105" height="74" rx="7" fill="#CAC1F8"/>
+  <rect x="57" y="73" width="27" height="27" rx="5" fill="#6F52ED"/>
+  <rect x="91" y="73" width="27" height="27" rx="5" fill="#F7F5FF"/>
+  <rect x="57" y="107" width="27" height="27" rx="5" fill="#F7F5FF"/>
+  <rect x="91" y="107" width="27" height="27" rx="5" fill="#F7F5FF"/>
+  <rect x="99" y="99" width="116" height="91" rx="16" fill="#FFFFFF"/>
+  <rect x="110" y="110" width="94" height="69" rx="7" fill="#CAC1F8"/>
+  <rect x="117" y="117" width="24" height="24" rx="5" fill="#F7F5FF"/>
+  <rect x="147" y="117" width="24" height="24" rx="5" fill="#F7F5FF"/>
+  <rect x="117" y="147" width="24" height="24" rx="5" fill="#F7F5FF"/>
+  <rect x="147" y="147" width="24" height="24" rx="5" fill="#6F52ED"/>
+</svg>
